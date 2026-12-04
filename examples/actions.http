@@ -1,0 +1,30 @@
+@base = http://127.0.0.1:19408
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+POST {{base}}/v1/actions/publish-schema
+Content-Type: application/json
+
+{
+  "version": 1,
+  "names": [
+    "query_terms",
+    "view_count",
+    "save_count",
+    "same_district_share"
+  ],
+  "defaults": {
+    "query_terms": 0,
+    "view_count": 0,
+    "save_count": 0,
+    "same_district_share": 0.5
+  },
+  "behavior_window_hours": 48,
+  "stale_hours": 12
+}

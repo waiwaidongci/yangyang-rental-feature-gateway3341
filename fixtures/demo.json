@@ -1,0 +1,279 @@
+[
+  {
+    "action": "publish-schema",
+    "data": {
+      "version": 1,
+      "names": [
+        "query_terms",
+        "view_count",
+        "save_count",
+        "same_district_share"
+      ],
+      "defaults": {
+        "query_terms": 0,
+        "view_count": 0,
+        "save_count": 0,
+        "same_district_share": 0.5
+      },
+      "behavior_window_hours": 48,
+      "stale_hours": 12
+    },
+    "expect": {
+      "version": 1,
+      "status": "active"
+    }
+  },
+  {
+    "action": "publish-schema",
+    "data": {
+      "version": 2,
+      "names": [
+        "same_district_share",
+        "query_terms",
+        "save_count",
+        "view_count"
+      ],
+      "defaults": {
+        "query_terms": 0,
+        "view_count": 0,
+        "save_count": 0,
+        "same_district_share": 0.5
+      },
+      "behavior_window_hours": 48,
+      "stale_hours": 2
+    },
+    "expect": {
+      "version": 2,
+      "status": "active"
+    }
+  },
+  {
+    "action": "publish-consumer",
+    "data": {
+      "consumer": "lease-ranker",
+      "revision": 1,
+      "allowed_versions": [
+        1,
+        2
+      ]
+    },
+    "expect": {
+      "revision": 1,
+      "allowed_versions": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "action": "online-vector",
+    "data": {
+      "consumer": "lease-ranker",
+      "accepted_versions": [
+        2,
+        1
+      ],
+      "session": "r157",
+      "district": "station",
+      "channel": "web",
+      "query": "studio near metro",
+      "budget_cents": 245000,
+      "as_of": "2026-12-02T18:00:00Z"
+    },
+    "expect": {
+      "schema_version": 2,
+      "behavior_status": "cold-start",
+      "vector": [
+        0.5,
+        3,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "action": "record-behavior",
+    "data": {
+      "event_id": "view-157",
+      "session": "r157",
+      "listing": "studio-14",
+      "district": "station",
+      "kind": "view",
+      "happened_at": "2026-12-02T16:00:00Z",
+      "received_at": "2026-12-02T16:01:00Z"
+    },
+    "expect": {
+      "recorded": true
+    }
+  },
+  {
+    "action": "record-behavior",
+    "data": {
+      "event_id": "save-157",
+      "session": "r157",
+      "listing": "studio-14",
+      "district": "station",
+      "kind": "save",
+      "happened_at": "2026-12-02T16:20:00Z",
+      "received_at": "2026-12-02T16:22:00Z"
+    },
+    "expect": {
+      "recorded": true
+    }
+  },
+  {
+    "action": "online-vector",
+    "data": {
+      "consumer": "lease-ranker",
+      "accepted_versions": [
+        2,
+        1
+      ],
+      "session": "r157",
+      "district": "station",
+      "channel": "web",
+      "query": "studio near metro",
+      "budget_cents": 245000,
+      "as_of": "2026-12-02T18:00:00Z"
+    },
+    "expect": {
+      "schema_version": 2,
+      "behavior_status": "ready",
+      "vector": [
+        1.0,
+        3,
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "action": "online-vector",
+    "data": {
+      "consumer": "lease-ranker",
+      "accepted_versions": [
+        2,
+        1
+      ],
+      "session": "r157",
+      "district": "station",
+      "channel": "web",
+      "query": "studio near metro",
+      "budget_cents": 245000,
+      "as_of": "2026-12-02T18:00:00Z",
+      "behavior_enabled": false
+    },
+    "expect": {
+      "behavior_status": "behavior-disabled",
+      "diagnostics": {}
+    }
+  },
+  {
+    "action": "retract-behavior",
+    "data": {
+      "event_id": "save-157",
+      "session": "r157",
+      "listing": "studio-14",
+      "district": "station",
+      "kind": "save",
+      "happened_at": "2026-12-02T16:20:00Z",
+      "received_at": "2026-12-02T16:22:00Z"
+    },
+    "expect": {
+      "retracted": true,
+      "changed": true
+    }
+  },
+  {
+    "action": "compare-vectors",
+    "data": {
+      "consumer": "lease-ranker",
+      "accepted_versions": [
+        2,
+        1
+      ],
+      "session": "r157",
+      "district": "station",
+      "channel": "web",
+      "query": "studio near metro",
+      "budget_cents": 245000,
+      "as_of": "2026-12-02T18:00:00Z",
+      "compare_from": 1,
+      "compare_to": 2
+    },
+    "expect": {
+      "previous_behavior": "ready",
+      "next_behavior": "behavior-stale"
+    }
+  },
+  {
+    "action": "retire-schema",
+    "data": {
+      "version": 2
+    },
+    "expect": {
+      "status": "retired"
+    }
+  },
+  {
+    "action": "online-vector",
+    "data": {
+      "consumer": "lease-ranker",
+      "accepted_versions": [
+        2,
+        1
+      ],
+      "session": "r157",
+      "district": "station",
+      "channel": "web",
+      "query": "studio near metro",
+      "budget_cents": 245000,
+      "as_of": "2026-12-02T18:00:00Z"
+    },
+    "expect": {
+      "schema_version": 1,
+      "schema_selection": "compatible-version",
+      "vector": [
+        3,
+        1,
+        0,
+        1.0
+      ]
+    }
+  },
+  {
+    "action": "erase-session",
+    "data": {
+      "session": "r157",
+      "cutoff": "2026-12-02T18:00:00Z"
+    },
+    "expect": {
+      "discarded": 2
+    }
+  },
+  {
+    "action": "online-vector",
+    "data": {
+      "consumer": "lease-ranker",
+      "accepted_versions": [
+        2,
+        1
+      ],
+      "session": "r157",
+      "district": "station",
+      "channel": "web",
+      "query": "studio near metro",
+      "budget_cents": 245000,
+      "as_of": "2026-12-02T18:00:00Z"
+    },
+    "expect": {
+      "behavior_status": "cold-start",
+      "vector": [
+        3,
+        0,
+        0,
+        0.5
+      ]
+    }
+  }
+]

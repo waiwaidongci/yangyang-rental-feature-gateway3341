@@ -1,0 +1,13 @@
+{
+  "consumer": "lease-ranker",
+  "accepted_versions": [
+    2,
+    1
+  ],
+  "session": "r157",
+  "district": "station",
+  "channel": "web",
+  "query": "studio near metro",
+  "budget_cents": 245000,
+  "as_of": "2026-12-02T18:00:00Z"
+}

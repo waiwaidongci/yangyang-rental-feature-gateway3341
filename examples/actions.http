@@ -28,3 +28,54 @@ Content-Type: application/json
   "behavior_window_hours": 48,
   "stale_hours": 12
 }
+
+###
+
+POST {{base}}/v1/actions/set-route-capacity
+Content-Type: application/json
+
+{
+  "enabled_limit": 3
+}
+
+###
+
+POST {{base}}/v1/actions/register-route
+Content-Type: application/json
+
+{
+  "route": "match-sort",
+  "online_versions": [1, 2],
+  "fallback_versions": [2, 3]
+}
+
+###
+
+POST {{base}}/v1/actions/apply-swap
+Content-Type: application/json
+
+{
+  "requests": [
+    {
+      "route": "match-sort",
+      "online_versions": [3, 1],
+      "fallback_versions": [4]
+    }
+  ]
+}
+
+###
+
+POST {{base}}/v1/actions/fallback-route
+Content-Type: application/json
+
+{
+  "route": "match-sort"
+}
+
+###
+
+POST {{base}}/v1/actions/route-reading
+Content-Type: application/json
+
+{}

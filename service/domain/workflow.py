@@ -1,12 +1,13 @@
 """Route actions for the rental search feature gateway."""
 
-from . import aggregation, context, events, gateway, registry
+from . import aggregation, context, events, gateway, registry, routing
 
 
 def configure(db):
     context.configure(db)
     events.configure(db)
     registry.configure(db)
+    routing.configure(db)
 
 
 ACTIONS = {
@@ -26,6 +27,14 @@ ACTIONS = {
     "schema-status": registry.status,
     "compare-schemas": registry.compare,
     "check-compatibility": registry.compatibility,
+    "set-route-capacity": routing.set_limit,
+    "register-route": routing.register,
+    "apply-swap": routing.swap,
+    "fallback-route": routing.fallback,
+    "restore-route": routing.restore,
+    "retire-route-version": routing.retire,
+    "route-reading": routing.reading,
+    "route-status": routing.status,
     "summarize-session": aggregation.summarize,
     "online-vector": gateway.online,
     "compare-vectors": gateway.compare,
